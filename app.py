@@ -6,7 +6,7 @@ from stoken import endata,dndata #used to sign data pasing through urls
 from mysql.connector import (connection) #used to connect Mysql server
 import flask_excel as excel
 import re
-mydb=connection.MySQLConnection(user='root',host='localhost',password='Ajay@2002',database='snm2002')
+mydb=connection.MySQLConnection(user='flaskuser',host='localhost',password='password',database='flaskdb')
 app=Flask(__name__)
 excel.init_excel(app)
 app.secret_key='code678'
@@ -591,4 +591,4 @@ def search():
         flash('Something went Wrong')
         return redirect(url_for('dashboard'))
 if __name__=='__main__':
-    app.run(debug=True,use_reloader=True)
+    app.run()
